@@ -8,7 +8,7 @@ the same function, and rewrites your hook list with the new addresses. Anything 
 queue instead of being guessed. The **hook host**, a generic hook DLL, then attaches your hooks in whichever build is
 running.
 
-Windows x64 PE binaries built with MSVC. Free and open source (Apache-2.0).
+Windows PE binaries, x64 and x86 (32-bit), built with MSVC. Free and open source (Apache-2.0).
 
 ## Start here
 
@@ -42,7 +42,7 @@ Windows x64 PE binaries built with MSVC. Free and open source (Apache-2.0).
 | Page | For |
 |---|---|
 | [[FAQ]] | Common questions and rough edges |
-| [[Contributing]] | Building, testing, the DCO |
+| [[Contributing]] | Building, testing, what a change needs |
 
 ## Principles
 

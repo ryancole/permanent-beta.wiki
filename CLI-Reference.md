@@ -10,7 +10,7 @@ table says so, 2 an error.
 
 | Command | What it does |
 |---|---|
-| `analyze <binary> --out <json>` | Analyze a PE x64 binary. `--pdb` adds names, signatures and struct layouts (must match the binary). `--type <name>` records an extra struct's layout. `--functions-from` takes boundaries from a Ghidra export. |
+| `analyze <binary> --out <json>` | Analyze a PE x64 or x86 binary (detected). `--pdb` adds names, signatures and struct layouts (must match the binary). `--type <name>` records an extra struct's layout. `--functions-from` takes boundaries from a Ghidra export. |
 | `match --old --new` | Match and verify every function between two analyses. `--json` for the full report. |
 | `bind --hooks --binary` | Set placeholder `target.build` values to the binary's SHA-256. `--from` limits it to one placeholder; `--out` writes elsewhere. Exit 1 if nothing was bound. |
 | `repair --old --new --hooks` | Move a hook manifest to a new build. See below. |

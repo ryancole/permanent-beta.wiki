@@ -41,7 +41,7 @@ cargo run -p permanent-beta-cli -- repair --old examples/demo/v1.json --new exam
 ## 2. Your own program
 
 You need two builds of a program you have the right to instrument: `old\app.exe` (the one your hooks were written
-for) and `new\app.exe`. PDBs are optional; with them, matching and argument decoding are better.
+for) and `new\app.exe`, x64 or x86. PDBs are optional; with them, matching and argument decoding are better.
 
 **Analyze both builds.**
 
@@ -84,6 +84,8 @@ Each hook comes out `unchanged`, `relocated` (with a fresh byte pattern, thanks 
 pbeta host-config --hooks hooks.toml --hooks hooks.new.toml --analysis old.json --analysis new.json --out pbeta-host.toml
 pbeta-launch pbeta-host.toml new\app.exe
 ```
+
+For a 32-bit program, use the x86 host's `pbeta-launch.exe` (`target/host-x86`).
 
 The host hashes the running exe and attaches only the hooks verified for that build. With `detour = "log"` each call
 and its decoded arguments go to `pbeta-host.log` next to the config. See [[Hook Host]] for `skip`, `return <n>` and

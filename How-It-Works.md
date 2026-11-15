@@ -10,9 +10,13 @@ binary (+ PDB) ──analyze──► analysis JSON ─┘
 
 ## Analysis
 
-`pbeta analyze` reads a PE x64 executable, with no symbols needed: functions from `.pdata`, code pointers in data,
-call targets and code after `int3` padding. Per function it records normalized and mnemonic hashes, callees in call
-order, strings, constants, imports, inferred register arguments and whether the entry can be hooked. With `--pdb` it
+`pbeta analyze` reads a PE x64 or x86 executable, with no symbols needed: functions from `.pdata` (x64), code
+pointers in data, call targets and code after `int3` padding. x86 has no `.pdata`, so its boundaries all come from
+discovery: cold PGO blocks stay with their function, SEH filter and handler blocks with the function that registers
+them, and jump tables and `/RTCs` frame descriptors are read as data, not code. x86 and x64 analyses are never
+compared. Per function it records normalized and mnemonic hashes, callees in call
+order, strings, constants, imports, inferred arguments (registers on x64; ecx/edx and stack words on x86) and
+whether the entry can be hooked. With `--pdb` it
 adds names, signatures and struct layouts, but only from the build's own PDB (GUID and age must match).
 
 A build is identified by its executable's SHA-256 (the **build id**). Every locator, mapping and review item is tied
@@ -75,5 +79,6 @@ it are honored by every later `repair`.
 ## How well it works
 
 Measured on zlib, Lua, zstd, TinyXML-2, yaml-cpp and JsonCpp across release tags and optimization settings (`/O2`,
-`/Od`, identical-code folding, `/LTCG`, PGO), with **zero wrong matches**. Numbers per project are in
+`/Od`, identical-code folding, `/LTCG`, PGO), each built for x64 and x86: **zero wrong matches** on all 136 variants,
+and zero wrong relocations in the hook-repair loop on both architectures. Numbers per project are in
 [docs/STATUS.md](https://github.com/ryancole/permanent-beta/blob/master/docs/STATUS.md).
